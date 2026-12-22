@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grand Alumni Meet – Insignia-UG Alumni Committee | SVKM’s NMIMS Bangalore</title>
+<meta property="og:title" content="Grand Alumni Meet – You’re Invited">
+<meta property="og:description" content="Insignia, The UG Alumni Committee, cordially invites you to the Grand Alumni Meet on Saturday, 23rd January 2027 at SVKM’s NMIMS Bangalore. Arrival by 9:30 AM; event begins at 10:30 AM.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-center:#560e18;
+  --bg-mid:#36060d;
+  --bg-outer:#1f0206;
+  --wine:#4d121d;
+  --wine-soft:#6d1f2a;
+  --ivory:#fcfaf5;
+  --ivory-mid:#f6f0e4;
+  --ivory-pure:#ffffff;
+  --gold:#c5a059;
+  --gold-accent:#b98f3e;
+  --gold-light:#e3c277;
+  --gold-dark:#7a5518;
+  --font-script:'Great Vibes', cursive;
+  --font-display:'Playfair Display', Georgia, serif;
+  --font-body:'Cormorant Garamond', Georgia, serif;
+  --font-crest:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --back:cubic-bezier(.34,1.56,.64,1);
+}
+
+*,*::before,*::after{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+  background-color:var(--bg-outer);
+}
+
+body{
+  margin:0;
+  min-height:100svh;
+  color:var(--wine);
+  font-family:var(--font-body);
+  font-size:19px;
+  line-height:1.5;
+  font-variant-numeric:lining-nums tabular-nums;
+  background:radial-gradient(ellipse at 50% 25%, var(--bg-center) 0%, var(--bg-mid) 55%, var(--bg-outer) 100%) fixed;
+  overflow-x:hidden;
+  padding-top:env(safe-area-inset-top, 0px);
+  padding-bottom:env(safe-area-inset-bottom, 0px);
+}
+
+body.lock{
+  overflow:hidden;
+}
+
+p, h1, h2, h3{
+  margin:0;
+}
+
+b, strong{
+  font-family:var(--font-body);
+  font-weight:600;
+  font-variant-numeric:lining-nums tabular-nums;
+}
+
+/* Subtle fixed top reading progress bar */
+#bar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:3px;
+  background:linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold));
+  transform:scaleX(0);
+  transform-origin:0 0;
+  z-index:100;
+  pointer-events:none;
+}
+
+/* Brief gold sparkle glints triggered ONLY when tapping the wax seal */
+.seal-spark{
+  position:fixed;
+  z-index:95;
+  pointer-events:none;
+  width:var(--sz, 5px);
+  height:var(--sz, 5px);
+  border-radius:50%;
+  background:radial-gradient(circle, #fff8e1 0%, var(--gold-light) 55%, rgba(197,160,89,0) 100%);
+  box-shadow:0 0 7px rgba(227,194,119,.8);
+  margin-left:calc(var(--sz, 5px) * -0.5);
+  margin-top:calc(var(--sz, 5px) * -0.5);
+  animation:spark-burst var(--dur, .85s) var(--ease) forwards;
+}
+
+@keyframes spark-burst{
+  0%{
+    transform:translate(0, 0) scale(1);
+    opacity:1;
+  }
+  100%{
+    transform:translate(var(--dx), var(--dy)) scale(0.15);
+    opacity:0;
+  }
+}
+
+/* =========================================================
+   INTRO SCREEN: INTERACTIVE 3D WAX-SEALED ENVELOPE
+   ========================================================= */
+#intro{
+  position:fixed;
+  inset:0;
+  z-index:80;
+  background:radial-gradient(ellipse at 50% 35%, var(--bg-center) 0%, var(--bg-mid) 56%, var(--bg-outer) 100%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:36px;
+  padding:24px;
+  transition:opacity .95s var(--ease), visibility .95s var(--ease), transform .95s var(--ease);
+}
+
+#intro.gone{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:scale(1.04);
+}
+
+.env{
+  position:relative;
+  width:min(350px, 84vw);
+  aspect-ratio:4 / 3;
+  perspective:1100px;
+  cursor:pointer;
+  animation:env-bob 3.6s ease-in-out infinite;
+  outline:none;
+  transition:transform .9s var(--ease), opacity .85s var(--ease);
+}
+
+.env.opening{
+  animation:none;
+}
+
+.env.dismiss{
+  transform:translateY(48px) scale(0.92);
+  opacity:0;
+}
+
+@keyframes env-bob{
+  0%, 100%{transform:translateY(0) rotate(0deg);}
+  50%{transform:translateY(-7px) rotate(.4deg);}
+}
+
+.env > *{
+  position:absolute;
+}
+
+.back{
+  inset:0;
+  background:#3b0a11;
+  border-radius:6px;
+  box-shadow:0 28px 65px rgba(0,0,0,.78);
+  z-index:1;
+}
+
+/* Crisp ivory-white letter slip inside envelope */
+.paper{
+  left:6.5%;
+  right:6.5%;
+  top:6.5%;
+  height:86%;
+  background:radial-gradient(ellipse at 50% 50%, var(--ivory-pure) 56%, var(--ivory) 84%, var(--ivory-mid) 100%);
+  border-radius:3px;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  padding:16px 14px;
+  text-align:center;
+  color:var(--wine);
+  box-shadow:
+    inset 0 0 20px rgba(138, 86, 52, 0.14),
+    inset 0 0 6px rgba(96, 52, 28, 0.16),
+    0 10px 26px rgba(0,0,0,.42);
+  transition:transform 1.05s .42s var(--ease), box-shadow 1.05s .42s var(--ease);
+}
+
+.paper::after{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border:1px solid var(--gold);
+  pointer-events:none;
+}
+
+.paper .slip-script{
+  font-family:var(--font-script);
+  font-size:40px;
+  font-weight:400;
+  line-height:1.12;
+  color:var(--wine);
+}
+
+.paper .slip-sub{
+  font-family:var(--font-display);
+  font-size:9.5px;
+  font-weight:600;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--wine-soft);
+}
+
+/* Rich maroon front V-pocket */
+.front{
+  inset:0;
+  background:linear-gradient(155deg, #621620 0%, #5a121b 55%, #460d14 100%);
+  border-radius:6px;
+  clip-path:polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  z-index:3;
+  box-shadow:inset 0 -14px 28px rgba(0,0,0,.38);
+}
+
+.front::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg, rgba(255,255,255,.07), rgba(0,0,0,.26));
+}
+
+/* 3D triangular top flap */
+.flap{
+  left:0;
+  right:0;
+  top:0;
+  height:57%;
+  z-index:4;
+  transform-origin:top center;
+  transform-style:preserve-3d;
+  transition:transform .82s .08s var(--ease), z-index 0s .46s;
+}
+
+.flap::before,
+.flap::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  clip-path:polygon(0 0, 100% 0, 50% 100%);
+  backface-visibility:hidden;
+}
+
+.flap::before{
+  background:linear-gradient(180deg, #6e1923 0%, #58121b 100%);
+}
+
+.flap::after{
+  background:#460d14;
+  transform:rotateX(180deg);
+}
+
+/* Antique-gold embossed wax seal button */
+.seal{
+  left:50%;
+  top:52%;
+  width:78px;
+  height:78px;
+  margin:-39px 0 0 -39px;
+  z-index:6;
+  border:0;
+  border-radius:50%;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  color:#4c3108;
+  font-size:26px;
+  line-height:1;
+  background:radial-gradient(circle at 34% 28%, var(--gold-light) 0%, var(--gold-accent) 56%, var(--gold-dark) 100%);
+  box-shadow:
+    0 7px 20px rgba(0,0,0,.62),
+    inset 0 2px 4px rgba(255,255,255,.48),
+    inset 0 -3px 6px rgba(68,44,8,.52),
+    inset 0 0 0 6px rgba(122,85,24,.38);
+  transition:transform .42s var(--back), opacity .32s ease;
+  animation:seal-pulse 2.2s ease-in-out infinite;
+}
+
+.seal::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:50%;
+  border:1.5px solid var(--gold-light);
+  animation:seal-halo 2.2s ease-out infinite;
+}
+
+.seal::after{
+  content:"";
+  position:absolute;
+  inset:9px;
+  border-radius:50%;
+  border:1px solid rgba(74,48,10,.45);
+  pointer-events:none;
+}
+
+.seal:focus-visible{
+  outline:3px solid var(--ivory);
+  outline-offset:4px;
+}
+
+@keyframes seal-pulse{
+  0%, 100%{transform:scale(1);}
+  50%{transform:scale(1.06);}
+}
+
+@keyframes seal-halo{
+  from{transform:scale(1); opacity:.85;}
+  to{transform:scale(1.82); opacity:0;}
+}
+
+/* Opening sequence states */
+.env.opening .seal{
+  opacity:0;
+  transform:scale(1.55);
+  animation:none;
+  pointer-events:none;
+}
+
+.env.opening .flap{
+  transform:rotateX(180deg);
+  z-index:1;
+}
+
+.env.opening .paper{
+  z-index:5;
+  transform:translateY(-62%) scale(1.03);
+  box-shadow:
+    inset 0 0 20px rgba(138, 86, 52, 0.14),
+    inset 0 0 6px rgba(96, 52, 28, 0.16),
+    0 24px 50px rgba(0,0,0,.6);
+}
+
+.tap-label{
+  font-family:var(--font-display);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--gold-light);
+  text-align:center;
+  transition:opacity .3s ease;
+  animation:tap-fade 2.1s ease-in-out infinite;
+}
+
+#intro.opening .tap-label{
+  opacity:0;
+}
+
+@keyframes tap-fade{
+  0%, 100%{opacity:1;}
+  50%{opacity:.42;}
+}
+
+/* =========================================================
+   MAIN INVITATION CARD WITH SCALLOPED EYELET LACE BORDER
+   ========================================================= */
+main{
+  position:relative;
+  z-index:1;
+  max-width:560px;
+  margin:0 auto;
+  padding:28px 14px 48px;
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.lace-frame{
+  position:relative;
+  width:100%;
+  padding:18px;
+  background-color:transparent;
+  background-image:
+    radial-gradient(circle at 50% 100%, var(--ivory) 9px, transparent 9.6px),
+    radial-gradient(circle at 50% 0%, var(--ivory) 9px, transparent 9.6px),
+    radial-gradient(circle at 100% 50%, var(--ivory) 9px, transparent 9.6px),
+    radial-gradient(circle at 0% 50%, var(--ivory) 9px, transparent 9.6px),
+    radial-gradient(circle at 50% 11px, var(--bg-mid) 2.2px, transparent 2.8px),
+    radial-gradient(circle at 50% calc(100% - 11px), var(--bg-outer) 2.2px, transparent 2.8px),
+    radial-gradient(circle at 11px 50%, var(--bg-mid) 2.2px, transparent 2.8px),
+    radial-gradient(circle at calc(100% - 11px) 50%, var(--bg-mid) 2.2px, transparent 2.8px);
+  background-size:
+    22px 19px,
+    22px 19px,
+    19px 22px,
+    19px 22px,
+    22px 100%,
+    22px 100%,
+    100% 22px,
+    100% 22px;
+  background-position:
+    top left,
+    bottom left,
+    top left,
+    top right,
+    top left,
+    top left,
+    top left,
+    top left;
+  background-repeat:
+    repeat-x,
+    repeat-x,
+    repeat-y,
+    repeat-y,
+    repeat-x,
+    repeat-x,
+    repeat-y,
+    repeat-y;
+  filter:drop-shadow(0 24px 52px rgba(0,0,0,.74));
+  opacity:0;
+  transform:perspective(1000px) rotateX(-24deg) translateY(60px) scale(.94);
+  transition:opacity .95s var(--ease), transform 1.05s var(--back);
+  overflow:visible;
+}
+
+body.ready .lace-frame{
+  opacity:1;
+  transform:none;
+}
+
+/* Crisp warm ivory-white paper card with subtle toasted/burnt outer edges */
+.card{
+  position:relative;
+  background:radial-gradient(ellipse at 50% 45%, var(--ivory-pure) 0%, var(--ivory) 62%, var(--ivory-mid) 100%);
+  padding:36px 26px 40px;
+  text-align:center;
+  color:var(--wine);
+  box-shadow:
+    inset 0 0 28px rgba(138, 86, 52, 0.14),
+    inset 0 0 8px rgba(96, 52, 28, 0.16),
+    0 18px 50px rgba(0, 0, 0, 0.65),
+    0 0 0 4px var(--ivory);
+  overflow:visible;
+}
+
+.card::after{
+  content:"";
+  position:absolute;
+  inset:11px;
+  border:1px solid var(--gold);
+  pointer-events:none;
+}
+
+/* Staggered content reveal */
+.reveal{
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity .7s var(--ease), transform .75s var(--ease);
+  transition-delay:calc(var(--i, 0) * 65ms + 160ms);
+}
+
+body.ready .reveal{
+  opacity:1;
+  transform:none;
+}
+
+/* 1) Insignia-UG Alumni Committee Shield Crest */
+.crest{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:110px;
+  max-width:100%;
+  height:auto;
+  aspect-ratio:240 / 270;
+  margin:0 auto 10px;
+  padding:0;
+  border:none;
+  border-radius:0;
+  background:transparent;
+  overflow:visible;
+  animation:none;
+}
+
+.crest svg{
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+
+/* 2) "You’re Invited" Calligraphic Script Headline */
+h1.script-title{
+  font-family:var(--font-script);
+  font-size:clamp(50px, 13vw, 66px);
+  font-weight:400;
+  line-height:1.12;
+  color:var(--wine);
+  text-shadow:0 0 18px rgba(197,160,89,.24);
+  margin:2px 0 8px;
+}
+
+/* 3) Three-line Stacked Host Block */
+.host-stack{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  margin:2px auto 8px;
+}
+
+.host-line-1{
+  font-family:var(--font-display);
+  font-size:clamp(20px, 4.8vw, 24px);
+  font-weight:600;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:#4d121d;
+  line-height:1.2;
+}
+
+.host-line-2{
+  font-family:var(--font-display);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:#6d1f2a;
+  margin-top:4px;
+  line-height:1.3;
+}
+
+.host-line-3{
+  font-family:var(--font-body);
+  font-style:italic;
+  font-size:18px;
+  font-weight:400;
+  color:#4d121d;
+  margin-top:10px;
+  letter-spacing:.03em;
+  line-height:1.3;
+}
+
+/* 4) Event Title */
+h2.event-title{
+  font-family:var(--font-display);
+  font-size:clamp(26px, 6.4vw, 34px);
+  font-weight:700;
+  letter-spacing:.14em;
+  line-height:1.2;
+  text-transform:uppercase;
+  color:var(--wine);
+  margin:4px 0 8px;
+}
+
+/* 5) Ornate Centered Champagne-Gold Infinity-Scroll Filigree Divider */
+.filigree{
+  margin:10px auto 20px;
+  max-width:300px;
+  color:var(--gold-accent);
+}
+
+.filigree svg{
+  display:block;
+  width:100%;
+  height:24px;
+}
+
+/* 6–8) Centered Editorial Event Details */
+.details-stack{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+  margin:0 auto 22px;
+}
+
+.detail-block{
+  max-width:430px;
+}
+
+.section-label{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-family:var(--font-display);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--wine);
+  margin-bottom:4px;
+}
+
+.floret{
+  color:var(--gold-accent);
+  font-size:13px;
+  letter-spacing:0;
+}
+
+.detail-main{
+  font-family:var(--font-body);
+  font-size:21px;
+  font-weight:600;
+  line-height:1.3;
+  color:var(--wine);
+  font-variant-numeric:lining-nums tabular-nums;
+}
+
+.detail-note{
+  font-family:var(--font-body);
+  font-style:italic;
+  font-size:16px;
+  line-height:1.4;
+  color:var(--wine-soft);
+  margin-top:3px;
+}
+
+.detail-sub{
+  font-family:var(--font-body);
+  font-size:16.5px;
+  line-height:1.4;
+  color:var(--wine-soft);
+  margin-top:3px;
+}
+
+/* Thin Horizontal Champagne-Gold Divider */
+.gold-divider{
+  width:100%;
+  max-width:260px;
+  height:1px;
+  margin:22px auto;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* 9) Programme Highlights 2x2 Grid (STRICTLY ABOVE Countdown Timer) */
+.highlights-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:14px;
+}
+
+.hl-card{
+  background:rgba(255,255,255,0.72);
+  border:1px solid rgba(197,160,89,0.58);
+  border-radius:6px;
+  padding:14px 12px;
+  transition:transform .28s var(--ease), box-shadow .28s var(--ease);
+}
+
+.hl-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 7px 16px rgba(77,18,29,.1);
+}
+
+.hl-title{
+  font-family:var(--font-body);
+  font-size:17.5px;
+  font-weight:600;
+  line-height:1.25;
+  color:var(--wine);
+  margin-bottom:4px;
+}
+
+.hl-sub{
+  font-family:var(--font-body);
+  font-style:italic;
+  font-size:15px;
+  line-height:1.35;
+  color:var(--wine-soft);
+}
+
+/* 10) Live Countdown Timer (STRICTLY BELOW Programme Highlights) */
+.cd-title{
+  margin-bottom:13px;
+}
+
+.cd-grid{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:nowrap;
+}
+
+.cd-box{
+  min-width:64px;
+  padding:10px 6px 8px;
+  background:var(--wine);
+  border:1px solid rgba(197,160,89,0.42);
+  border-radius:7px;
+  box-shadow:0 5px 14px rgba(77,18,29,.22);
+}
+
+.cd-num{
+  display:block;
+  font-family:var(--font-display);
+  font-variant-numeric:lining-nums tabular-nums;
+  font-size:26px;
+  font-weight:600;
+  line-height:1.08;
+  color:var(--ivory);
+}
+
+.cd-unit{
+  display:block;
+  margin-top:3px;
+  font-family:var(--font-body);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold-light);
+}
+
+.flip{
+  animation:digit-flip .42s var(--ease);
+}
+
+@keyframes digit-flip{
+  from{transform:rotateX(75deg); opacity:0;}
+  to{transform:rotateX(0deg); opacity:1;}
+}
+
+/* 11) Tiny Centered Heart Divider & Closing Note */
+.heart-divider{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  max-width:190px;
+  margin:26px auto 12px;
+}
+
+.heart-divider::before,
+.heart-divider::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:rgba(197,160,89,.6);
+}
+
+.heart-divider span{
+  color:var(--wine);
+  font-size:12px;
+  line-height:1;
+}
+
+.closing-line{
+  font-family:var(--font-body);
+  font-style:italic;
+  font-size:17px;
+  line-height:1.45;
+  color:var(--wine);
+  max-width:400px;
+  margin:0 auto;
+}
+
+/* Responsive Adjustments */
+@media (max-width:440px){
+  .highlights-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width:420px){
+  .crest{
+    width:96px;
+  }
+  .lace-frame{
+    padding:15px;
+  }
+  .card{
+    padding:28px 18px 34px;
+  }
+  .cd-box{
+    min-width:58px;
+    padding:8px 4px 7px;
+  }
+  .cd-num{
+    font-size:23px;
+  }
+  .cd-grid{
+    gap:7px;
+  }
+}
+
+/* Reduced Motion Accessibility Fallback */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none !important;
+    transition-duration:.01ms !important;
+    transition-delay:0s !important;
+  }
+  .lace-frame,
+  .reveal{
+    opacity:1 !important;
+    transform:none !important;
+  }
+}
+
+/* ===== RSVP ===== */
+.rsvp-btn{
+  display:inline-block;
+  margin:6px auto 0;
+  padding:11px 30px;
+  font-family:var(--font-display);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  text-decoration:none;
+  color:var(--ivory);
+  background:var(--wine);
+  border:1px solid var(--gold);
+  border-radius:40px;
+  box-shadow:0 5px 14px rgba(77,18,29,.25);
+  transition:transform .28s var(--ease), box-shadow .28s var(--ease), background .28s var(--ease);
+}
+.rsvp-btn:hover{transform:translateY(-2px);background:var(--wine-soft);box-shadow:0 8px 18px rgba(77,18,29,.32)}
+#confirm{scroll-margin-top:20px}
+.rsvp-intro{font-family:var(--font-body);font-style:italic;font-size:17px;line-height:1.4;color:var(--wine-soft);max-width:380px;margin:4px auto 14px}
+.rsvp-form{max-width:400px;margin:0 auto;text-align:left;display:flex;flex-direction:column;gap:12px}
+.rsvp-field label,.rsvp-field legend{
+  display:block;font-family:var(--font-display);font-size:11.5px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--wine);margin-bottom:4px;padding:0;
+}
+.rsvp-field input[type=text],.rsvp-field input[type=email],.rsvp-field input[type=tel],
+.rsvp-field input[type=number],.rsvp-field textarea{
+  width:100%;box-sizing:border-box;font-family:var(--font-body);font-size:18px;color:var(--wine);
+  background:rgba(255,255,255,.8);border:1px solid rgba(197,160,89,.6);border-radius:6px;
+  padding:9px 12px;outline:none;transition:border-color .2s, box-shadow .2s;
+}
+.rsvp-field textarea{resize:vertical;min-height:64px}
+.rsvp-field input:focus,.rsvp-field textarea:focus{border-color:var(--gold-accent);box-shadow:0 0 0 3px rgba(197,160,89,.25)}
+.rsvp-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rsvp-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;margin:0;padding:0}
+.rsvp-choice input{position:absolute;opacity:0;pointer-events:none}
+.rsvp-choice label{
+  margin:0;text-align:center;cursor:pointer;padding:11px 8px;font-family:var(--font-body);
+  font-size:17px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--wine);
+  background:rgba(255,255,255,.72);border:1px solid rgba(197,160,89,.58);border-radius:6px;
+  transition:background .25s, color .25s, transform .25s var(--ease);
+}
+.rsvp-choice input:checked + label{background:var(--wine);color:var(--ivory);border-color:var(--gold)}
+.rsvp-choice input:focus-visible + label{box-shadow:0 0 0 3px rgba(197,160,89,.4)}
+.rsvp-submit{
+  margin-top:4px;padding:13px;cursor:pointer;font-family:var(--font-display);font-size:13px;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--ivory);background:var(--wine);
+  border:1px solid var(--gold);border-radius:40px;box-shadow:0 5px 14px rgba(77,18,29,.25);
+  transition:transform .28s var(--ease), background .28s var(--ease);
+}
+.rsvp-submit:hover{transform:translateY(-2px);background:var(--wine-soft)}
+.rsvp-submit[disabled]{opacity:.6;cursor:default;transform:none}
+.rsvp-msg{font-family:var(--font-body);font-size:16px;font-style:italic;text-align:center;min-height:20px;color:var(--wine-soft)}
+.rsvp-msg.err{color:#9b1c1c}
+.rsvp-thanks{display:none;max-width:400px;margin:6px auto 0;padding:22px 18px;background:rgba(255,255,255,.72);
+  border:1px solid rgba(197,160,89,.58);border-radius:6px}
+.rsvp-thanks .t1{font-family:var(--font-script);font-size:38px;color:var(--wine);line-height:1.1}
+.rsvp-thanks .t2{font-family:var(--font-body);font-size:18px;color:var(--wine-soft);margin-top:6px;line-height:1.4}
+.rsvp-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+@media (max-width:480px){.rsvp-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="lock">
+<div id="bar" aria-hidden="true"></div>
+
+<!-- Intro Screen: Interactive 3D Wax-Sealed Envelope -->
+<div id="intro" role="dialog" aria-modal="true" aria-label="Invitation envelope">
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Tap the gold wax seal to open the invitation">
+    <div class="back"></div>
+    <div class="paper">
+      <span class="slip-script">You’re Invited</span>
+      <span class="slip-sub">Grand Alumni Meet</span>
+    </div>
+    <div class="front"></div>
+    <div class="flap"></div>
+    <button class="seal" id="seal" type="button" aria-label="Open the invitation">✦</button>
+  </div>
+  <p class="tap-label">Tap the seal to open</p>
+</div>
+
+<!-- Main Invitation Card -->
+<main>
+  <div class="lace-frame">
+    <article class="card" aria-label="Grand Alumni Meet Invitation Card">
+      <!-- 1) Insignia-UG Alumni Committee Shield Crest (inline SVG) -->
+      <div class="crest reveal" style="--i:0">
+        <svg width="100%" height="100%" viewBox="0 0 260 284" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%;overflow:visible" role="img" aria-label="Insignia-UG Alumni Committee Crest" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="shieldClip">
+              <path d="M18 42 Q130 2 242 42 Q238 196 130 268 Q22 196 18 42 Z"/>
+            </clipPath>
+          </defs>
+
+          <!-- Broad Curved-Top Heater Shield Silhouette -->
+          <path d="M18 42 Q130 2 242 42 Q238 196 130 268 Q22 196 18 42 Z" fill="#8a0404"/>
+
+          <!-- Crisp Horizontal White Divider Bar Clipped Flush to Shield Edges -->
+          <rect x="18" y="160" width="224" height="3.2" fill="#ffffff" clip-path="url(#shieldClip)"/>
+
+          <!-- Above Divider: Open Fanned Book & Symmetric Ribbed Tulip Bouquet -->
+          <g fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Central Tall Tulip -->
+            <path d="M130 139 L130 72"/>
+            <path d="M117 46 C117 65 122 72 130 72 C138 72 143 65 143 46 C138 40 134 40 130 45 C126 40 122 40 117 46 Z" fill="#8a0404"/>
+            <path d="M123 44 C123 57 125 66 128 71"/>
+            <path d="M128 45 C128 58 129 66 130 71"/>
+            <path d="M132 45 C132 58 131 66 130 71"/>
+            <path d="M137 44 C137 57 135 66 132 71"/>
+            <path d="M130 117 Q121 108 118 98 Q126 105 130 117"/>
+            <path d="M130 107 Q139 98 142 88 Q134 95 130 107"/>
+
+            <!-- Inner-Left Mid-Height Tilted Tulip -->
+            <path d="M127 137 Q119 110 113 87"/>
+            <g transform="translate(108,73) rotate(-18)">
+              <path d="M-9.5 -7.5 C-9.5 7.5 -4.5 13.5 0 13.5 C4.5 13.5 9.5 7.5 9.5 -7.5 C5.5 -12.5 2.5 -11.5 0 -7.5 C-2.5 -11.5 -5.5 -12.5 -9.5 -7.5 Z" fill="#8a0404"/>
+              <path d="M-4.5 -8.5 C-4.5 2 -2.5 8.5 -1 12.5"/>
+              <path d="M0 -7.5 C0 2 0 8.5 0 12.5"/>
+              <path d="M4.5 -8.5 C4.5 2 2.5 8.5 1 12.5"/>
+            </g>
+
+            <!-- Inner-Right Mid-Height Tilted Tulip -->
+            <path d="M133 137 Q141 114 146 94"/>
+            <g transform="translate(150,81) rotate(19)">
+              <path d="M-9 -6.5 C-9 7.5 -4 12.5 0 12.5 C4 12.5 9 7.5 9 -6.5 C5 -11.5 2 -10.5 0 -6.5 C-2 -10.5 -5 -11.5 -9 -6.5 Z" fill="#8a0404"/>
+              <path d="M-4 -7.5 C-4 2 -2 7.5 -1 11.5"/>
+              <path d="M0 -6.5 C0 2 0 7.5 0 11.5"/>
+              <path d="M4 -7.5 C4 2 2 7.5 1 11.5"/>
+            </g>
+
+            <!-- Lower Inner-Left Small Tulip Cup -->
+            <path d="M126 138 Q121 125 117 115"/>
+            <g transform="translate(114,106) rotate(-12)">
+              <path d="M-6.5 -4.5 C-6.5 4.5 -3.5 8.5 0 8.5 C3.5 8.5 6.5 4.5 6.5 -4.5 C3.5 -8.5 1.5 -7.5 0 -4.5 C-1.5 -7.5 -3.5 -8.5 -6.5 -4.5 Z" fill="#8a0404"/>
+              <path d="M-2.8 -5.5 C-2.8 1 -1.5 5.5 0 7.5"/>
+              <path d="M2.8 -5.5 C2.8 1 1.5 5.5 0 7.5"/>
+            </g>
+
+            <!-- Outer-Left Tall Tulip Bud -->
+            <path d="M121 136 Q105 101 96 69"/>
+            <g transform="translate(92,54) rotate(-22)">
+              <path d="M-7 -2 C-7 9.5 -3.5 15 0 15 C3.5 15 7 9.5 7 -2 C4.2 -9.5 1.8 -12.5 0 -14.5 C-1.8 -12.5 -4.2 -9.5 -7 -2 Z" fill="#8a0404"/>
+              <path d="M-2.8 -8.5 C-2.8 2 -1.4 9.5 0 14"/>
+              <path d="M2.8 -8.5 C2.8 2 1.4 9.5 0 14"/>
+            </g>
+            <path d="M107 105 Q98 99 94 90 Q103 95 107 105"/>
+            <path d="M103 95 Q111 87 113 78 Q106 85 103 95"/>
+
+            <!-- Far-Left Small Bud & Leafy Stem -->
+            <path d="M117 136 Q96 107 82 77"/>
+            <g transform="translate(78,67) rotate(-32)">
+              <path d="M-5 -2 C-5 6.5 -2.5 10.5 0 10.5 C2.5 10.5 5 6.5 5 -2 C2.8 -6.5 1 -7.5 0 -5.5 C-1 -7.5 -2.8 -6.5 -5 -2 Z" fill="#8a0404"/>
+              <path d="M0 -5.5 L0 9.5"/>
+            </g>
+            <path d="M94 107 Q85 104 79 98 Q88 99 94 107"/>
+            <path d="M87 97 Q80 94 75 87 Q83 89 87 97"/>
+
+            <!-- Right Leafy Botanical Sprig -->
+            <path d="M140 125 Q151 90 158 56"/>
+            <path d="M144 111 Q138 104 140 97 Q145 103 144 111"/>
+            <path d="M148 98 Q142 91 144 84 Q149 90 148 98"/>
+            <path d="M152 85 Q146 78 148 71 Q153 77 152 85"/>
+            <path d="M155 72 Q150 65 152 59 Q156 65 155 72"/>
+            <path d="M145 109 Q153 104 158 97 Q150 101 145 109"/>
+            <path d="M149 96 Q157 91 162 84 Q154 88 149 96"/>
+            <path d="M153 83 Q161 78 166 71 Q158 75 153 83"/>
+            <path d="M156 70 Q163 66 167 60 Q160 63 156 70"/>
+
+            <!-- Far-Right Bud -->
+            <path d="M143 136 Q163 107 175 75"/>
+            <g transform="translate(178,65) rotate(28)">
+              <path d="M-5 -2 C-5 6.5 -2.5 10.5 0 10.5 C2.5 10.5 5 6.5 5 -2 C2.8 -7.5 1 -9.5 0 -10.5 C-1 -9.5 -2.8 -7.5 -5 -2 Z" fill="#8a0404"/>
+              <path d="M0 -8.5 L0 9.5"/>
+            </g>
+
+            <!-- Outer-Right Leafy Sprig -->
+            <path d="M134 136 Q153 110 168 79"/>
+            <path d="M146 119 Q140 113 141 106 Q147 112 146 119"/>
+            <path d="M153 107 Q147 101 148 94 Q154 100 153 107"/>
+            <path d="M160 95 Q155 89 156 82 Q161 88 160 95"/>
+            <path d="M148 118 Q156 114 161 108 Q153 111 148 118"/>
+            <path d="M155 106 Q163 102 168 96 Q160 99 155 106"/>
+            <path d="M162 94 Q170 90 174 84 Q167 87 162 94"/>
+
+            <!-- Open Fanned Book with Rounded Spine Hub at (130, 145) -->
+            <path d="M121 145 A9 9 0 0 0 139 145" fill="#8a0404"/>
+            <path d="M123 143 A7 5.5 0 0 0 137 143"/>
+
+            <!-- Left Fanned Pages (5 layers) -->
+            <path d="M121 145 Q84 135 46 118" stroke-width="2"/>
+            <path d="M122 142 Q87 129 51 111"/>
+            <path d="M123 139 Q90 123 57 105"/>
+            <path d="M125 136 Q93 117 63 99"/>
+            <path d="M127 133 Q97 111 70 93"/>
+            <path d="M70 93 L46 118"/>
+
+            <!-- Right Fanned Pages (5 layers) -->
+            <path d="M139 145 Q176 135 214 118" stroke-width="2"/>
+            <path d="M138 142 Q173 129 209 111"/>
+            <path d="M137 139 Q170 123 203 105"/>
+            <path d="M135 136 Q167 117 197 99"/>
+            <path d="M133 133 Q163 111 190 93"/>
+            <path d="M190 93 L214 118"/>
+          </g>
+
+          <!-- Below Divider: Strictly Centered Shield Lettering with Generous Padding -->
+          <text x="130" y="198" text-anchor="middle" fill="#ffffff" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="28" letter-spacing="1.2">INSIGNIA-UG</text>
+          <text x="130" y="222" text-anchor="middle" fill="#ffffff" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="16.5" letter-spacing="0.8">ALUMNI COMMITTEE</text>
+        </svg>
+      </div>
+
+      <!-- 2) Main Headline -->
+      <h1 class="script-title reveal" style="--i:1">You’re Invited</h1>
+
+      <!-- 3) Three-Line Stacked Host & Invitation Block -->
+      <div class="host-stack reveal" style="--i:2">
+        <span class="host-line-1">INSIGNIA</span>
+        <span class="host-line-2">THE UG ALUMNI COMMITTEE</span>
+        <span class="host-line-3">cordially invites you to</span>
+      </div>
+
+      <!-- 4) Event Title -->
+      <h2 class="event-title reveal" style="--i:3">GRAND ALUMNI MEET</h2>
+
+      <!-- 5) Ornate Infinity-Scroll Filigree Inline SVG Divider -->
+      <div class="filigree reveal" style="--i:4" aria-hidden="true">
+        <svg viewBox="0 0 320 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="8" y1="13" x2="122" y2="13" stroke="currentColor" stroke-width="1"/>
+          <line x1="198" y1="13" x2="312" y2="13" stroke="currentColor" stroke-width="1"/>
+          <path d="M122 13 C132 13, 136 5, 145 5 C153 5, 156 13, 160 13 C164 13, 167 21, 175 21 C184 21, 188 13, 198 13" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+          <path d="M122 13 C132 13, 136 21, 145 21 C153 21, 156 13, 160 13 C164 13, 167 5, 175 5 C184 5, 188 13, 198 13" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+          <circle cx="160" cy="13" r="2.2" fill="currentColor"/>
+          <circle cx="132" cy="13" r="1.4" fill="currentColor"/>
+          <circle cx="188" cy="13" r="1.4" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <!-- 6–8) Date, Time, and Venue -->
+      <div class="details-stack">
+        <div class="detail-block reveal" style="--i:5">
+          <div class="section-label"><span class="floret" aria-hidden="true">❖</span> DATE</div>
+          <p class="detail-main"><b>23rd January 2027, Saturday</b></p>
+        </div>
+
+        <div class="detail-block reveal" style="--i:6">
+          <div class="section-label"><span class="floret" aria-hidden="true">❖</span> TIME</div>
+          <p class="detail-main"><b>Event begins at 10:30 AM</b></p>
+          <p class="detail-note">We kindly request your presence by 9:30 AM for welcome refreshments &amp; registration</p>
+        </div>
+
+        <div class="detail-block reveal" style="--i:7">
+          <div class="section-label"><span class="floret" aria-hidden="true">❖</span> VENUE</div>
+          <p class="detail-main"><b>SVKM’s NMIMS Bangalore</b></p>
+          <p class="detail-sub">Bannerghatta Main Road, Kalkere Post, Anekal Taluk, Bengaluru, Karnataka 560083</p>
+        </div>
+      </div>
+
+
+      <div class="reveal" style="--i:8; margin:4px 0 0;">
+        <a class="rsvp-btn" href="#confirm">Confirm Attendance</a>
+      </div>
+
+      <!-- Subtle Thin Horizontal Gold Divider -->
+      <div class="gold-divider reveal" style="--i:8" aria-hidden="true"></div>
+
+      <!-- 9) Programme Highlights (STRICTLY ABOVE Countdown Timer) -->
+      <section class="reveal" style="--i:9" aria-label="Programme Highlights">
+        <div class="section-label"><span class="floret" aria-hidden="true">❖</span> PROGRAMME HIGHLIGHTS</div>
+        <div class="highlights-grid">
+          <div class="hl-card">
+            <div class="hl-title"><b>Guided Campus Tour</b></div>
+            <div class="hl-sub">Rediscover familiar corners &amp; new spaces</div>
+          </div>
+          <div class="hl-card">
+            <div class="hl-title"><b>Faculty Reunion</b></div>
+            <div class="hl-sub">Reconnect with former professors &amp; mentors</div>
+          </div>
+          <div class="hl-card">
+            <div class="hl-title"><b>Sports Activities</b></div>
+            <div class="hl-sub">Enjoy activities organised on your sports field</div>
+          </div>
+          <div class="hl-card">
+            <div class="hl-title"><b>Fellowship Luncheon</b></div>
+            <div class="hl-sub">Share a meal and catch up with batchmates</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subtle Thin Horizontal Gold Divider -->
+      <div class="gold-divider reveal" style="--i:10" aria-hidden="true"></div>
+
+      <!-- 10) Countdown Timer (STRICTLY BELOW Programme Highlights) -->
+      <section class="reveal" style="--i:11" aria-label="Countdown to Grand Alumni Meet">
+        <div class="section-label cd-title"><span class="floret" aria-hidden="true">❖</span> THE CELEBRATION BEGINS IN</div>
+        <div class="cd-grid">
+          <div class="cd-box"><span class="cd-num" id="cd-days">00</span><span class="cd-unit">days</span></div>
+          <div class="cd-box"><span class="cd-num" id="cd-hrs">00</span><span class="cd-unit">hrs</span></div>
+          <div class="cd-box"><span class="cd-num" id="cd-min">00</span><span class="cd-unit">min</span></div>
+          <div class="cd-box"><span class="cd-num" id="cd-sec">00</span><span class="cd-unit">sec</span></div>
+        </div>
+      </section>
+
+
+      <div class="gold-divider reveal" style="--i:12" aria-hidden="true"></div>
+
+      <!-- RSVP -->
+      <section id="confirm" class="reveal" style="--i:13" aria-label="Confirm your attendance">
+        <div class="section-label"><span class="floret" aria-hidden="true">❖</span> CONFIRM YOUR ATTENDANCE</div>
+        <p class="rsvp-intro">Please let us know if you can join us, so we can reserve your place.</p>
+
+        <form class="rsvp-form" id="rsvpForm" novalidate>
+          <div class="rsvp-field">
+            <label for="rsvpName">Full name</label>
+            <input type="text" id="rsvpName" name="name" autocomplete="name" required>
+          </div>
+          <div class="rsvp-row">
+            <div class="rsvp-field">
+              <label for="rsvpBatch">Batch / Year</label>
+              <input type="text" id="rsvpBatch" name="batch" placeholder="e.g. 2024" required>
+            </div>
+            <div class="rsvp-field">
+              <label for="rsvpPhone">Phone (optional)</label>
+              <input type="tel" id="rsvpPhone" name="phone" autocomplete="tel">
+            </div>
+          </div>
+          <div class="rsvp-field">
+            <label for="rsvpEmail">Email</label>
+            <input type="email" id="rsvpEmail" name="email" autocomplete="email" required>
+          </div>
+          <fieldset class="rsvp-field rsvp-choice" style="border:0;margin:0;padding:0;">
+            <legend style="grid-column:1/-1">Will you attend?</legend>
+            <input type="radio" id="attYes" name="attending" value="Yes" checked>
+            <label for="attYes">Joyfully accept</label>
+            <input type="radio" id="attNo" name="attending" value="No">
+            <label for="attNo">Regretfully decline</label>
+          </fieldset>
+          <div class="rsvp-field">
+            <label for="rsvpNote">Message (optional)</label>
+            <textarea id="rsvpNote" name="note" rows="2"></textarea>
+          </div>
+          <input class="rsvp-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="rsvp-submit" id="rsvpSubmit" type="submit">Confirm Attendance</button>
+          <div class="rsvp-msg" id="rsvpMsg" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="rsvp-thanks" id="rsvpThanks" role="status">
+          <div class="t1">Thank you</div>
+          <div class="t2" id="rsvpThanksText">Your response has been received.</div>
+        </div>
+      </section>
+
+      <!-- 11) Tiny Centered Heart Divider & Closing Note -->
+      <div class="heart-divider reveal" style="--i:14" aria-hidden="true"><span>♥</span></div>
+      <p class="closing-line reveal" style="--i:15">We look forward to welcoming you back to campus for a day of nostalgia, camaraderie, and lasting memories.</p>
+    </article>
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var EVENT_DATE = new Date("2027-01-23T10:30:00+05:30");
+  var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var body = document.body;
+  var intro = document.getElementById("intro");
+  var env = document.getElementById("env");
+  var seal = document.getElementById("seal");
+  var bar = document.getElementById("bar");
+  var opened = false;
+
+  // Brief gold sparkle glints triggered ONLY from the wax seal tap point
+  function sealBurst(x, y){
+    if(prefersReduced) return;
+    var count = 24;
+    for(var i = 0; i < count; i++){
+      var dot = document.createElement("span");
+      dot.className = "seal-spark";
+      var angle = Math.random() * Math.PI * 2;
+      var dist = 34 + Math.random() * 105;
+      dot.style.left = x + "px";
+      dot.style.top = y + "px";
+      dot.style.setProperty("--sz", (3 + Math.random() * 4.5).toFixed(1) + "px");
+      dot.style.setProperty("--dx", (Math.cos(angle) * dist).toFixed(1) + "px");
+      dot.style.setProperty("--dy", (Math.sin(angle) * dist).toFixed(1) + "px");
+      dot.style.setProperty("--dur", (0.6 + Math.random() * 0.45).toFixed(2) + "s");
+      body.appendChild(dot);
+      (function(el){
+        setTimeout(function(){
+          if(el && el.parentNode) el.parentNode.removeChild(el);
+        }, 1150);
+      })(dot);
+    }
+  }
+
+  function openInvitation(){
+    if(opened) return;
+    opened = true;
+
+    try{
+      var rect = seal.getBoundingClientRect();
+      sealBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    }catch(e){}
+
+    env.classList.add("opening");
+    intro.classList.add("opening");
+
+    setTimeout(function(){
+      env.classList.add("dismiss");
+    }, 1450);
+
+    setTimeout(function(){
+      intro.classList.add("gone");
+      body.classList.remove("lock");
+      body.classList.add("ready");
+      window.scrollTo(0, 0);
+    }, 1820);
+  }
+
+  env.addEventListener("click", openInvitation);
+  seal.addEventListener("click", function(e){
+    e.stopPropagation();
+    openInvitation();
+  });
+  env.addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){
+      e.preventDefault();
+      openInvitation();
+    }
+  });
+
+  // Live countdown timer synced to 23rd January 2027, 10:30 AM IST
+  var nodes = {
+    d: document.getElementById("cd-days"),
+    h: document.getElementById("cd-hrs"),
+    m: document.getElementById("cd-min"),
+    s: document.getElementById("cd-sec")
+  };
+  var prev = {};
+
+  function pad(n){
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function setDigit(el, key, val){
+    if(!el) return;
+    if(prev[key] !== val){
+      prev[key] = val;
+      el.textContent = val;
+      if(!prefersReduced){
+        el.classList.remove("flip");
+        void el.offsetWidth;
+        el.classList.add("flip");
+      }
+    }
+  }
+
+  function tick(){
+    var diff = Math.max(0, EVENT_DATE.getTime() - Date.now());
+    var days = Math.floor(diff / 86400000);
+    var hrs = Math.floor((diff % 86400000) / 3600000);
+    var min = Math.floor((diff % 3600000) / 60000);
+    var sec = Math.floor((diff % 60000) / 1000);
+
+    setDigit(nodes.d, "d", pad(days));
+    setDigit(nodes.h, "h", pad(hrs));
+    setDigit(nodes.m, "m", pad(min));
+    setDigit(nodes.s, "s", pad(sec));
+  }
+
+  tick();
+  setInterval(tick, 1000);
+
+  // Subtle gold scroll progress bar
+  var ticking = false;
+  function updateBar(){
+    ticking = false;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.transform = "scaleX(" + ratio + ")";
+  }
+
+  window.addEventListener("scroll", function(){
+    if(!ticking){
+      ticking = true;
+      window.requestAnimationFrame(updateBar);
+    }
+  }, { passive: true });
+})();
+</script>
+
+<script>
+(function(){
+  // PASTE your Google Apps Script Web App URL between the quotes (see setup steps).
+  var RSVP_ENDPOINT = "";
+
+  var form = document.getElementById("rsvpForm");
+  if(!form) return;
+  var msg = document.getElementById("rsvpMsg");
+  var btn = document.getElementById("rsvpSubmit");
+  var thanks = document.getElementById("rsvpThanks");
+  var thanksText = document.getElementById("rsvpThanksText");
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    msg.className = "rsvp-msg"; msg.textContent = "";
+    var f = form.elements;
+    if(f.website.value){ return; }
+    var name = f.name.value.trim(), batch = f.batch.value.trim(), email = f.email.value.trim();
+    if(!name || !batch || !email){ msg.className="rsvp-msg err"; msg.textContent="Please fill in your name, batch and email."; return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.className="rsvp-msg err"; msg.textContent="Please enter a valid email address."; return; }
+    if(!RSVP_ENDPOINT){ msg.className="rsvp-msg err"; msg.textContent="Attendance confirmation is not open yet. Please check back soon."; return; }
+
+    var attending = f.attending.value;
+    var data = new URLSearchParams();
+    data.append("name", name);
+    data.append("batch", batch);
+    data.append("email", email);
+    data.append("phone", f.phone.value.trim());
+    data.append("attending", attending);
+    data.append("note", f.note.value.trim());
+
+    btn.disabled = true; btn.textContent = "Sending…";
+    fetch(RSVP_ENDPOINT, { method:"POST", mode:"no-cors", body:data })
+      .then(function(){
+        form.style.display = "none";
+        thanksText.textContent = attending === "Yes"
+          ? "We look forward to welcoming you on 23rd January 2027."
+          : "We are sorry you cannot make it, and hope to see you next time.";
+        thanks.style.display = "block";
+      })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = "Confirm Attendance";
+        msg.className = "rsvp-msg err"; msg.textContent = "Something went wrong. Please try again.";
+      });
+  });
+})();
+</script>
+</body>
+</html>
